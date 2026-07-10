@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finding Real Success</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Luxury Light Theme (Sunlit Sand & Gold) */
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --bg-body: #fdfbf7;
+            --text-title: #1a2438;
+            --text-body: #4a5568;
+            --accent-gold: #c5a880;
+            --accent-gold-glow: rgba(197, 168, 128, 0.2);
+            --accent-deep: #2a3a5c;
+            --card-bg: #ffffff;
+            --border-line: rgba(197, 168, 128, 0.25);
+            --shadow-lux: 0 30px 60px rgba(26, 36, 56, 0.05), 0 1px 3px rgba(0, 0, 0, 0.01);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                /* Luxury Dark Theme (Deep Cosmic Sapphire & Shimmering Gold) */
+                --bg-glass: rgba(13, 20, 35, 0.85);
+                --bg-body: #090d16;
+                --text-title: #f1f5f9;
+                --text-body: #94a3b8;
+                --accent-gold: #e2c9a1;
+                --accent-gold-glow: rgba(226, 201, 161, 0.25);
+                --accent-deep: #1e293b;
+                --card-bg: #111827;
+                --border-line: rgba(226, 201, 161, 0.15);
+                --shadow-lux: 0 30px 70px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            line-height: 1.85;
+            padding: 80px 20px;
+            letter-spacing: 0.2px;
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Abstract Premium Background Shapes for Visual Depth */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-gold-glow) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .canvas {
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 80px 60px;
+            border-radius: 32px;
+            box-shadow: var(--shadow-lux);
+            border: 1px solid var(--border-line);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Aesthetic Ornament */
+        .canvas::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        header {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .sup-header {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 3.2rem;
+            line-height: 1.2;
+            color: var(--text-title);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .intro-lead {
+            font-size: 1.2rem;
+            color: var(--text-title);
+            font-weight: 400;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .geometric-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 45px 0;
+            gap: 15px;
+        }
+
+        .geometric-divider span {
+            height: 1px;
+            width: 60px;
+            background: var(--border-line);
+        }
+
+        .geometric-divider::after {
+            content: "✦";
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+        }
+
+        h2 {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 45px;
+            margin-bottom: 22px;
+            color: var(--text-title);
+        }
+
+        p {
+            margin-bottom: 24px;
+            font-size: 1.08rem;
+            font-weight: 400;
+        }
+
+        .premium-cards-stack {
+            margin: 35px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .habit-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-line);
+            padding: 28px 32px;
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .habit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            border-color: var(--accent-gold);
+        }
+
+        .habit-card strong {
+            color: var(--text-title);
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+        }
+
+        /* Spiritual Highlight Box */
+        .spiritual-quote-box {
+            background: linear-gradient(135deg, rgba(197, 168, 128, 0.08) 0%, rgba(42, 58, 92, 0.03) 100%);
+            border-right: 1px solid var(--border-line);
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+            border-left: 3px solid var(--accent-gold);
+            padding: 35px;
+            border-radius: 4px 24px 24px 4px;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .spiritual-quote-box p {
+            margin-bottom: 0;
+            font-size: 1.12rem;
+            color: var(--text-title);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        footer {
+            margin-top: 65px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Flawless Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 15px;
+            }
+            .canvas {
+                padding: 50px 30px;
+                border-radius: 24px;
+            }
+            h1 {
+                font-size: 2.3rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .habit-card {
+                padding: 22px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <header>
+            <span class="sup-header">Mindful Living</span>
+            <h1>Finding Real Success</h1>
+        </header>
+
+        <p class="intro-lead">We live in a world where everyone is chasing a different version of success. For some, it is passing an exam; for others, it is launching a business, landing a dream career, or building financial stability.</p>
+        
+        <p>In this fast-paced environment, the pressure to always perform at 100% can feel overwhelming. We work late, planning every single detail of our lives, yet many of us still experience a constant undertone of worry about the future.</p>
+        
+        <p>The truth is, real security isn't just about how hard you grind; it’s about finding a sense of peace and blessing in what you earn.</p>
+
+        <div class="geometric-divider"><span></span></div>
+
+        <h2>Redefining Your Daily Focus</h2>
+        <p>When we measure our worth entirely by immediate results, it becomes incredibly easy to face burnout. To build a healthier approach to your goals, try shifting your focus toward the things you can actually control: your actions and your mindset.</p>
+        
+        <p>Instead of letting anxiety drive your routine, you can ground your everyday schedule with a few simple, <a href="https://rizqprayer.tiiny.site/">positive habits</a>:</p>
+        
+        <div class="premium-cards-stack">
+            <div class="habit-card">
+                <strong>Set Clear Intentions</strong>
+                Before beginning a task, remind yourself why you are doing it, aiming for growth rather than just perfection.
+            </div>
+            <div class="habit-card">
+                <strong>Establish Steady Consistency</strong>
+                Small, daily efforts are much more powerful and sustainable than sudden bursts of stressful overwork.
+            </div>
+            <div class="habit-card">
+                <strong>Practice Active Gratitude</strong>
+                Acknowledge your current progress and the skills you already have, which builds the confidence needed to move forward.
+            </div>
+        </div>
+
+        <div class="geometric-divider"><span></span></div>
+
+        <h2>Connecting Your Goals with Spiritual Backing</h2>
+        <p>In Islamic tradition, success—often referred to as <em>falah</em>—encompasses both this world and the next. It means achieving your physical goals while keeping your heart at peace.</p>
+        
+        <p>While putting in the actual hard work is completely necessary, spiritual alignment is what makes that work feel lighter. Turning to the Creator with a sincere heart helps clear away mental fatigue, replacing anxiety with <em>tawakkul</em> (trust).</p>
+        
+        <div class="spiritual-quote-box">
+            <p>Taking a few quiet moments out of your morning or evening to learn and recite a meaningful <a href=""https://deenelevated.com/dua-for-success/>prayer for guidance</a> is a beautiful way to invite clarity, ease, and real purpose into your daily efforts.</p>
+        </div>
+
+        <div class="geometric-divider"><span></span></div>
+
+        <h2>Consistency Over Perfection</h2>
+        <p>Building a successful and balanced life does not happen overnight. You do not need to rewrite your entire lifestyle in a single day. Focus instead on making small, steady improvements—both in your practical work ethic and your spiritual mindfulness.</p>
+        
+        <p>By balancing your physical efforts with a trusting heart, you will find yourself feeling more resilient, grounded, and genuinely confident about the future.</p>
+        
+        <footer>
+            &#10022; Eternal Balance &#10022;
+        </footer>
+    </div>
+
+</body>
+</html>
